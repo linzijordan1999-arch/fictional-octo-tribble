@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cascade Green Landscaping | Longview, WA</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #1e4d2b;
+      --green-mid:   #2e7d46;
+      --green-light: #4caf50;
+      --green-pale:  #e8f5e9;
+      --gold:        #f9a825;
+      --brown:       #5d4037;
+      --text:        #212121;
+      --muted:       #616161;
+      --white:       #ffffff;
+      --radius:      8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.35);
+    }
+
+    .nav-logo {
+      color: var(--white);
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+
+    .nav-links a {
+      color: rgba(255,255,255,.85);
+      text-decoration: none;
+      font-size: .95rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--green-dark) !important;
+      padding: .4rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 700 !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 88vh;
+      background:
+        linear-gradient(rgba(10,40,15,.55), rgba(10,40,15,.55)),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 4rem 2rem;
+    }
+
+    .hero-inner { max-width: 700px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--green-dark);
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: .3rem .85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,.88);
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: .75rem 1.75rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+
+    .btn-primary   { background: var(--green-light); color: var(--white); }
+    .btn-secondary { background: transparent; color: var(--white); border: 2px solid var(--white); }
+    .btn-gold      { background: var(--gold); color: var(--green-dark); }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      margin-bottom: .5rem;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--green-pale); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,.07);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+
+    .service-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+    .service-card h3 { font-size: 1.1rem; margin-bottom: .5rem; color: var(--green-dark); }
+
+    .service-card p { color: var(--muted); font-size: .95rem; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-img {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,.15);
+    }
+
+    .about-img img { width: 100%; height: 380px; object-fit: cover; display: block; }
+
+    .about-text p { color: var(--muted); margin-bottom: 1rem; }
+
+    .stat-row { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+
+    .stat { text-align: center; }
+    .stat .num { font-size: 2rem; font-weight: 800; color: var(--green-mid); }
+    .stat .lbl { font-size: .85rem; color: var(--muted); }
+
+    /* ── HIRING BANNER ── */
+    .hiring-banner {
+      background: var(--green-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 3.5rem 2rem;
+    }
+
+    .hiring-banner .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: .35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hiring-banner h2 { color: var(--white); margin-bottom: .75rem; }
+    .hiring-banner p  { color: rgba(255,255,255,.8); max-width: 520px; margin: 0 auto 2rem; }
+
+    /* ── PERKS ── */
+    #perks { background: var(--green-pale); }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .perk {
+      background: var(--white);
+      border-left: 4px solid var(--green-light);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .perk .icon { font-size: 1.6rem; margin-bottom: .5rem; }
+    .perk h4 { color: var(--green-dark); margin-bottom: .25rem; }
+    .perk p  { color: var(--muted); font-size: .9rem; }
+
+    /* ── APPLICATION ── */
+    #apply { background: var(--white); }
+
+    .apply-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .apply-info h2 { margin-bottom: 1rem; }
+    .apply-info p  { color: var(--muted); margin-bottom: 1.5rem; }
+
+    .positions { list-style: none; }
+    .positions li {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .6rem 0;
+      border-bottom: 1px solid #eee;
+      font-weight: 600;
+      color: var(--green-dark);
+      font-size: .95rem;
+    }
+
+    .positions li::before {
+      content: '✔';
+      color: var(--green-light);
+      font-size: .9rem;
+    }
+
+    /* Form */
+    .app-form {
+      background: var(--green-pale);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+    }
+
+    .app-form h3 { font-size: 1.3rem; color: var(--green-dark); margin-bottom: 1.75rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .field { margin-bottom: 1.1rem; }
+
+    .field label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: .35rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: .65rem .9rem;
+      border: 1.5px solid #c8e6c9;
+      border-radius: var(--radius);
+      font-size: .95rem;
+      font-family: inherit;
+      background: var(--white);
+      color: var(--text);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--green-mid);
+      box-shadow: 0 0 0 3px rgba(46,125,70,.15);
+    }
+
+    .field textarea { resize: vertical; min-height: 100px; }
+
+    .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%232e7d46' d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .9rem center; }
+
+    .required { color: #e53935; }
+
+    .submit-btn {
+      width: 100%;
+      padding: .85rem;
+      font-size: 1rem;
+      font-weight: 700;
+      background: var(--green-mid);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      margin-top: .5rem;
+    }
+
+    .submit-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    /* Success message */
+    .success-msg {
+      display: none;
+      background: #c8e6c9;
+      border: 1.5px solid var(--green-mid);
+      color: var(--green-dark);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--green-dark); color: var(--white); }
+
+    #contact h2 { color: var(--white); }
+    #contact .subtitle { color: rgba(255,255,255,.7); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-icon { font-size: 1.6rem; flex-shrink: 0; }
+
+    .contact-item h4 { color: var(--gold); font-size: .85rem; text-transform: uppercase; letter-spacing: .07em; margin-bottom: .25rem; }
+    .contact-item p  { color: rgba(255,255,255,.8); font-size: .95rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111;
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .85rem;
+    }
+
+    footer span { color: var(--green-light); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 800px) {
+      .about-grid, .apply-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-img img { height: 260px; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">🌿 Cascade <span>Green</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#perks">Benefits</a></li>
+      <li><a href="#apply">Apply Now</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#apply" class="nav-cta">We're Hiring</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">📍 Longview, Washington</span>
+      <h1>Longview's Trusted<br /><span>Landscaping Experts</span></h1>
+      <p>Serving Longview and the surrounding Cowlitz County area with professional lawn care, landscape design, and property maintenance since 2008.</p>
+      <div class="btn-group">
+        <a href="#services" class="btn btn-primary">Our Services</a>
+        <a href="#apply"    class="btn btn-secondary">Join Our Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <p class="section-label">What We Do</p>
+      <h2>Full-Service Landscaping</h2>
+      <p class="subtitle">From routine lawn care to complete landscape transformations — we do it all across Longview and Kelso.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🌿</div>
+          <h3>Lawn Mowing & Edging</h3>
+          <p>Weekly and bi-weekly maintenance cuts that keep your lawn looking sharp year-round.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌳</div>
+          <h3>Tree & Shrub Care</h3>
+          <p>Trimming, pruning, and shaping to maintain healthy, beautiful trees and shrubs.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏡</div>
+          <h3>Landscape Design</h3>
+          <p>Custom design plans tailored to your property, style, and Pacific Northwest climate.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💧</div>
+          <h3>Irrigation Systems</h3>
+          <p>Installation and maintenance of efficient sprinkler and drip irrigation systems.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🍂</div>
+          <h3>Seasonal Cleanup</h3>
+          <p>Spring and fall cleanup services — leaf removal, bed clearing, and debris haul-away.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🪨</div>
+          <h3>Hardscaping</h3>
+          <p>Patios, walkways, retaining walls, and decorative rock work built to last.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80" alt="Landscaping crew at work" />
+        </div>
+        <div class="about-text">
+          <p class="section-label">About Us</p>
+          <h2>Rooted in the Longview Community</h2>
+          <p>Cascade Green Landscaping was founded right here in Longview, WA. We're a locally owned company that takes pride in our community and in the work we do every single day.</p>
+          <p>Our team of skilled landscapers brings expertise, reliability, and genuine care to every job — whether it's a residential backyard or a large commercial property.</p>
+          <p>We're fully licensed and insured in the state of Washington, and we stand behind every project we complete.</p>
+          <div class="stat-row">
+            <div class="stat"><div class="num">15+</div><div class="lbl">Years in Business</div></div>
+            <div class="stat"><div class="num">800+</div><div class="lbl">Happy Clients</div></div>
+            <div class="stat"><div class="num">12</div><div class="lbl">Crew Members</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIRING BANNER -->
+  <div class="hiring-banner">
+    <div class="badge">🚨 Now Hiring</div>
+    <h2>We're Growing — Come Grow With Us</h2>
+    <p>We're looking for motivated, hard-working people to join our Longview team. No experience? No problem — we train the right people.</p>
+    <a href="#apply" class="btn btn-gold">Apply Today</a>
+  </div>
+
+  <!-- PERKS -->
+  <section id="perks">
+    <div class="container">
+      <p class="section-label">Employee Benefits</p>
+      <h2>Why Work at Cascade Green?</h2>
+      <p class="subtitle">We treat our crew like family. Here's what you can expect when you join our team.</p>
+      <div class="perks-grid">
+        <div class="perk">
+          <div class="icon">💵</div>
+          <h4>Competitive Pay</h4>
+          <p>Starting at $18–$24/hr depending on experience, with regular reviews.</p>
+        </div>
+        <div class="perk">
+          <div class="icon">📅</div>
+          <h4>Full-Time Hours</h4>
+          <p>40+ hours per week during peak season. Consistent, reliable scheduling.</p>
+        </div>
+        <div class="perk">
+          <div class="icon">🏥</div>
+          <h4>Health Benefits</h4>
+          <p>Medical and dental coverage available for full-time employees after 90 days.</p>
+        </div>
+        <div class="perk">
+          <div class="icon">📚</div>
+          <h4>On-the-Job Training</h4>
+          <p>We invest in your skills. Learn equipment operation, horticulture, and more.</p>
+        </div>
+        <div class="perk">
+          <div class="icon">🚐</div>
+          <h4>Company Vehicle</h4>
+          <p>Crew leads provided company trucks. No personal vehicle needed for job sites.</p>
+        </div>
+        <div class="perk">
+          <div class="icon">📈</div>
+          <h4>Room to Grow</h4>
+          <p>Promote from crew member to team lead to foreman. We hire from within.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATION -->
+  <section id="apply">
+    <div class="container">
+      <div class="apply-grid">
+        <div class="apply-info">
+          <p class="section-label">Join the Team</p>
+          <h2>Open Positions</h2>
+          <p>We're actively hiring for several roles in Longview, WA. Apply below and our hiring manager will reach out within 2 business days.</p>
+          <ul class="positions">
+            <li>Lawn Care Technician</li>
+            <li>Landscape Crew Member</li>
+            <li>Irrigation Specialist</li>
+            <li>Hardscape Installer</li>
+            <li>Crew Lead / Foreman</li>
+            <li>Seasonal Helper (Entry Level)</li>
+          </ul>
+        </div>
+
+        <div class="app-form">
+          <h3>📋 Employment Application</h3>
+          <form id="applicationForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="firstName">First Name <span class="required">*</span></label>
+                <input type="text" id="firstName" name="firstName" placeholder="John" required />
+              </div>
+              <div class="field">
+                <label for="lastName">Last Name <span class="required">*</span></label>
+                <input type="text" id="lastName" name="lastName" placeholder="Smith" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="john@email.com" required />
+              </div>
+              <div class="field">
+                <label for="phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="(360) 555-0100" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="position">Position Applying For <span class="required">*</span></label>
+              <select id="position" name="position" required>
+                <option value="">— Select a position —</option>
+                <option>Lawn Care Technician</option>
+                <option>Landscape Crew Member</option>
+                <option>Irrigation Specialist</option>
+                <option>Hardscape Installer</option>
+                <option>Crew Lead / Foreman</option>
+                <option>Seasonal Helper (Entry Level)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="experience">Years of Experience</label>
+                <select id="experience" name="experience">
+                  <option value="">— Select —</option>
+                  <option>No experience (willing to train)</option>
+                  <option>Less than 1 year</option>
+                  <option>1–2 years</option>
+                  <option>3–5 years</option>
+                  <option>5+ years</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="availability">Availability</label>
+                <select id="availability" name="availability">
+                  <option value="">— Select —</option>
+                  <option>Full-time</option>
+                  <option>Part-time</option>
+                  <option>Seasonal / Temporary</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="license">Do you have a valid driver's license?</label>
+              <select id="license" name="license">
+                <option value="">— Select —</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">Tell Us About Yourself</label>
+              <textarea id="message" name="message" placeholder="Share any relevant skills, experience, or why you want to join the Cascade Green team..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Application →</button>
+          </form>
+          <div class="success-msg" id="successMsg">
+            ✅ Application received! We'll be in touch within 2 business days. Thank you!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label" style="color:var(--gold)">Get In Touch</p>
+      <h2>Contact Us</h2>
+      <p class="subtitle">Ready to get a quote or have a question? Reach out — we're happy to help.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>Longview, WA 98632<br />Serving Cowlitz County</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <p>(360) 555-0148<br />Mon–Sat, 7am–6pm</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>info@cascadegreen.com<br />careers@cascadegreen.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <h4>Hours</h4>
+            <p>Mon–Fri: 7am – 6pm<br />Sat: 8am – 4pm</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 <span>Cascade Green Landscaping</span> · Longview, WA · Licensed &amp; Insured in Washington State</p>
+  </footer>
+
+  <script>
+    document.getElementById('applicationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const required = this.querySelectorAll('[required]');
+      let valid = true;
+
+      required.forEach(function(field) {
+        if (!field.value.trim()) {
+          field.style.borderColor = '#e53935';
+          valid = false;
+        } else {
+          field.style.borderColor = '#c8e6c9';
+        }
+      });
+
+      if (!valid) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      // In production, replace this block with a real form POST / API call.
+      this.style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
